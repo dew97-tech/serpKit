@@ -196,7 +196,7 @@ a.result-title:hover { text-decoration: underline; }
 .trace-track i[data-failed] { background: repeating-linear-gradient(135deg, var(--danger) 0 4px, transparent 4px 7px); outline: 1px solid var(--danger); }
 .trace-time { grid-row: 1 / span 2; grid-column: 3; text-align: right; font-variant-numeric: tabular-nums; }
 .trace li[data-status="running"] .trace-state { color: var(--tool); font-weight: 600; }
-.trace li[data-status="failed"] .trace-state { color: var(--danger); font-weight: 600; }
+.trace li[data-status="failed"] .trace-state, .trace li[data-status="stopped"] .trace-state { color: var(--danger); font-weight: 600; }
 .trace li[data-status="waiting"] .trace-name, .trace li[data-status="skipped"] .trace-name { color: var(--muted); font-weight: 500; }
 .trace-axis { display: grid; grid-template-columns: var(--name) minmax(0, 1fr) var(--time); gap: 0 16px; height: 24px; color: var(--muted); font-size: 0.875rem; font-variant-numeric: tabular-nums; }
 .trace-axis span { position: relative; grid-column: 2; }

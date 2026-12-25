@@ -24,9 +24,10 @@ test("progress on an open stage does not start a new span", () => {
   assert.equal(trace.rows.organic.detail, "page 2 of 3");
 });
 
-test("ending a run closes open stages and marks untouched ones as skipped", () => {
+test("ending a run stops open stages and marks untouched ones as skipped", () => {
   const trace = endTrace(play([[0, "maps", "running"]]), 700);
   assert.equal(trace.rows.maps.spans[0].end, 700);
+  assert.equal(stageStatus(trace, "maps"), "stopped");
   assert.equal(stageStatus(trace, "finalize"), "skipped");
 });
 
@@ -51,5 +52,6 @@ test("only http links become links", () => {
 test("text helpers", () => {
   assert.deepEqual(urlParts("https://www.example.jp/%E6%96%B0%E5%AE%BF"), { host: "example.jp", path: "/新宿" });
   assert.equal(errorText("fetch_error", "fetch_error: boom"), "boom");
+  assert.equal(errorText("fetch_error", "Page.goto: net::ERR_EMPTY_RESPONSE Call log: - navigating"), "Page.goto: net::ERR_EMPTY_RESPONSE");
   assert.equal(seconds(64_000), "1m 04s");
 });

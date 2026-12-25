@@ -48,7 +48,7 @@ Atkinson Hyperlegible Next, with its mono sibling for JSON, codes and locale par
 ## Run trace
 
 - Times are measured in the viewer from the server's stage events. A stage that only reports `done` gets a mark, not a duration.
-- A failed span stays hatched after a retry. An error is never overwritten by the `done` that follows it.
+- A failed span stays hatched after a retry. An error is never overwritten by the `done` that follows it. A stage still open when the run ends is `Stopped`, not done.
 
 ## Motion
 

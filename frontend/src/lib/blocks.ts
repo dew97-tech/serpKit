@@ -54,7 +54,7 @@ export function describeBlock(view: View, t: Strings, result: Result | null, tra
     const stage = STAGE_OF[view];
     if (!trace || !stage) return { value: "", bars: [], state: "pending" };
     const status = stageStatus(trace, stage);
-    const words = { waiting: t.stWaiting, running: t.stRunning, done: t.stDone, failed: t.stFailed, skipped: t.stSkipped };
+    const words = { waiting: t.stWaiting, running: t.stRunning, done: t.stDone, failed: t.stFailed, stopped: t.stStopped, skipped: t.stSkipped };
     return { value: words[status], bars: [], state: status === "running" ? "active" : "pending" };
   }
   const items = texts(view, result);

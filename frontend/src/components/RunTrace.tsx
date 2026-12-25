@@ -17,7 +17,7 @@ export function RunTrace({ trace }: { trace: Trace }) {
   const elapsed = trace.endedAt ?? Math.max(0, now - trace.startedAt);
   const total = Math.max(elapsed, live ? 10_000 : 1);
   const at = (ms: number) => `${(Math.min(ms, total) / total) * 100}%`;
-  const words = { waiting: t.stWaiting, running: t.stRunning, done: t.stDone, failed: t.stFailed, skipped: t.stSkipped };
+  const words = { waiting: t.stWaiting, running: t.stRunning, done: t.stDone, failed: t.stFailed, stopped: t.stStopped, skipped: t.stSkipped };
   const ticks = axisTicks(total);
 
   return (
@@ -34,7 +34,7 @@ export function RunTrace({ trace }: { trace: Trace }) {
               <span className="trace-state">{words[status]}{row.detail && status !== "waiting" ? `, ${row.detail}` : ""}</span>
               <span className="trace-track" aria-hidden="true">
                 {row.spans.map((span, i) => (
-                  <i key={i} data-failed={span.failed || undefined} data-live={span.end === null || undefined} data-mark={span.end === span.start || undefined}
+                  <i key={i} data-failed={span.failed || span.stopped || undefined} data-live={span.end === null || undefined} data-mark={span.end === span.start || undefined}
                     style={{ "--from": at(span.start), "--size": at((span.end ?? elapsed) - span.start) } as CSSProperties} />
                 ))}
               </span>

@@ -2,7 +2,7 @@
 export const STAGES = ["session", "autocomplete", "ai", "paa", "organic", "related", "maps", "finalize"] as const;
 export type Stage = (typeof STAGES)[number];
 
-export interface Span { start: number; end: number | null; failed: boolean }
+export interface Span { start: number; end: number | null; failed: boolean; stopped?: boolean }
 export interface StageRow { spans: Span[]; detail: string }
 export interface Trace {
   rows: Record<Stage, StageRow>;
@@ -46,23 +46,25 @@ export function applyEvent(trace: Trace, event: StageEvent, now: number): Trace 
   return { ...trace, rows: { ...trace.rows, [event.stage]: { spans, detail } } };
 }
 
+/** A stage that is still open when the run ends never reported back, so it is stopped, not done. */
 export function endTrace(trace: Trace, now: number): Trace {
   const at = now - trace.startedAt;
   const rows = { ...trace.rows };
   for (const stage of STAGES) {
     const row = rows[stage];
     if (row.spans.some((s) => s.end === null)) {
-      rows[stage] = { ...row, spans: row.spans.map((s) => (s.end === null ? { ...s, end: at } : s)) };
+      rows[stage] = { ...row, spans: row.spans.map((s) => (s.end === null ? { ...s, end: at, stopped: true } : s)) };
     }
   }
   return { ...trace, rows, endedAt: at };
 }
 
-export type StageStatus = "waiting" | "running" | "done" | "failed" | "skipped";
+export type StageStatus = "waiting" | "running" | "done" | "failed" | "stopped" | "skipped";
 export function stageStatus(trace: Trace, stage: Stage): StageStatus {
   const last = trace.rows[stage].spans.at(-1);
   if (!last) return trace.endedAt === null ? "waiting" : "skipped";
   if (last.end === null) return "running";
+  if (last.stopped) return "stopped";
   return last.failed ? "failed" : "done";
 }
 

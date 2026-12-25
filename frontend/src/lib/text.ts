@@ -32,8 +32,8 @@ export function seconds(ms: number): string {
 
 export const isOnlyUrl = (value: string) => /^https?:\/\/\S+$/.test(value);
 
-/** Drops the "code: " prefix the API repeats, and shortens long URLs. */
+/** Drops the "code: " prefix the API repeats and Playwright's call log, and shortens long URLs. */
 export function errorText(code: string, message: string): string {
   const body = message.startsWith(`${code}:`) ? message.slice(code.length + 1).trim() : message;
-  return truncate(body.replace(/https?:\/\/\S+/g, (url) => truncate(url, 90)), 320);
+  return truncate(body.replace(/\s*Call log:[\s\S]*$/, "").replace(/https?:\/\/\S+/g, (url) => truncate(url, 90)), 320);
 }

@@ -56,12 +56,24 @@ function useTheme(): [Theme, (theme: Theme) => void] {
 
 type Failure = { kind: "timeout" } | { kind: "stream" } | { kind: "other"; message: string };
 
+/** Why the last CAPTCHA stayed unsolved, in words when the reason is a known one. */
+function solveProblem(result: Result, t: Strings): string {
+  const last = result.solves?.at(-1);
+  if (!last || last.outcome === "solved") return "";
+  // "solver_fatal" only repeats that an earlier attempt failed for good; show that attempt.
+  const cause = result.solves!.find((s) => s.outcome === "error" && s.error) ?? last;
+  const raw = cause.error || cause.outcome || "";
+  const known = Object.keys(t.solveReasons).find((key) => raw.startsWith(key));
+  return t.solveFailed(known ? t.solveReasons[known] : errorText("", raw));
+}
+
 /** What went wrong, in one place above the result. Off-topic page skips are normal and stay a quiet line. */
 function Problems({ result, t }: { result: Result; t: Strings }) {
   const errors = result.errors ?? [];
   const visible = errors.filter((e) => e.code !== "page_off_query");
   const skipped = errors.filter((e) => e.code === "page_off_query");
   const read = pageWasRead(result);
+  const solve = read ? "" : solveProblem(result, t);
   return (
     <>
       {visible.length || !read ? (
@@ -73,7 +85,7 @@ function Problems({ result, t }: { result: Result; t: Strings }) {
               const text = errorText(e.code ?? "", e.message ?? "");
               // A bare challenge URL helps nobody here. Run details still lists it.
               return <li key={i}><b>{t.errors[e.code ?? ""] ?? e.code ?? "error"}.</b> {isOnlyUrl(text) ? "" : text}</li>;
-            })}</ul>
+            })}{solve ? <li>{solve}</li> : null}</ul>
           </div>
         </div>
       ) : null}
