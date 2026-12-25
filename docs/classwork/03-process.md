@@ -4,7 +4,7 @@
 
 1. Session gate: `run_full_scrape` in `scraper/runner.py:342-471`. Disabled path returns early in `scraper/runner.py:361-366`.
 2. Autocomplete: `scraper/runner.py:268-280`, timed in `timing_ms.autocomplete_ms`.
-3. Search: `collect_search` with `storage_state`, `warmup`, `deadline`, `ip_check`, `expected_exit_ip` in `scraper/runner.py:284-294`. Progress via `emit_progress` in `scraper/serp.py:45-53`, stages `session/autocomplete/organic/ai/paa/related/pages/maps/finalize` (`ui/app.js:190-193`).
+3. Search: `collect_search` with `storage_state`, `warmup`, `deadline`, `ip_check`, `expected_exit_ip` in `scraper/runner.py:284-294`. Progress via `emit_progress` in `scraper/serp.py:45-53`, stages `session/autocomplete/organic/ai/paa/related/pages/maps/finalize` (`STAGES` in `frontend/src/lib/trace.ts`).
 4. Maps: `scraper/runner.py:296-314`, `maps_zero_result` suppressed when no local intent.
 5. Finalize: `ScrapeResult` build in `scraper/runner.py:319-336`, `timing_ms.total_ms`, `run_id`.
 

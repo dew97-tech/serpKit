@@ -1,0 +1,52 @@
+/* Color carries one rule: blue and green belong to Google's result text,
+   persimmon belongs to SERP KIT. See DESIGN.md. */
+:root {
+  color-scheme: light;
+  --table: #e8edf0;
+  --sheet: #ffffff;
+  --well: #f1f5f7;
+  --ink: #14202b;
+  --muted: #4c5b68;
+  --rule: #d5dde2;
+  --control: #75838f;
+  --tool: #c2370b;
+  --tool-hover: #a52d07;
+  --on-tool: #ffffff;
+  --tool-soft: #fdeae2;
+  --link: #1a4bb8;
+  --cite: #0b6a37;
+  --danger: #a8123a;
+  --danger-soft: #fdecf0;
+  --warn: #7a5000;
+  --warn-soft: #fdf3dc;
+  --float: 0 12px 32px -8px rgb(20 32 43 / 0.28);
+
+  --font: "Atkinson Hyperlegible Next Variable", "Hiragino Sans", "Noto Sans JP", "Yu Gothic UI", sans-serif;
+  --font-mono: "Atkinson Hyperlegible Mono Variable", "Noto Sans Mono CJK JP", monospace;
+
+  --radius: 5px;
+  --radius-panel: 10px;
+  --ease: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+[data-theme="dark"] {
+  color-scheme: dark;
+  --table: #0f161c;
+  --sheet: #18222b;
+  --well: #202c36;
+  --ink: #e9eff3;
+  --muted: #a6b4bf;
+  --rule: #2d3b47;
+  --control: #73838f;
+  --tool: #ff8a5c;
+  --tool-hover: #ffa17b;
+  --on-tool: #2a0d00;
+  --tool-soft: #3d2219;
+  --link: #9dbbff;
+  --cite: #7fd3a0;
+  --danger: #ff93a9;
+  --danger-soft: #3a1c26;
+  --warn: #f2c265;
+  --warn-soft: #352a15;
+  --float: 0 16px 40px -8px rgb(0 0 0 / 0.6);
+}

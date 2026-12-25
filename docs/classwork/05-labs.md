@@ -17,7 +17,7 @@ Run in order. No proxy/solver key needed for 1-2.
 
 ## Lab 3 — stream trace (15 min)
 
-- `GET /api/scrape/stream?q=...&mock=1` in browser or curl. Observe `stage` events: `session/autocomplete/organic/ai/paa/related/maps/finalize` (`ui/app.js:190-193`).
+- `GET /api/scrape/stream?q=...&mock=1` in browser or curl. Observe `stage` events: `session/autocomplete/organic/ai/paa/related/maps/finalize` (`STAGES` in `frontend/src/lib/trace.ts`).
 - Exercise: correlate each stage to `scraper/runner.py:268-336`.
 
 ## Lab 4 — live run, pages=1 (needs egress, 20 min)
