@@ -12,6 +12,12 @@ JSON contract the existing consumers already understand.
 - The contract in `scraper/schemas.py` mirrors the current SerpAPI subset, so
   swapping the transport does not touch Laravel business logic.
 
+![The sample result in the viewer: a map of the blocks Google served beside the organic results](docs/screenshots/result.png)
+
+The screenshots show the bundled sample data. After the quick start, open
+`http://127.0.0.1:8000/?sample=1` to see the same result without a proxy, a
+key or a browser.
+
 ## What it collects
 
 | Block | Contract field |
@@ -105,11 +111,43 @@ All variables are optional. See `.env.example` for the full list.
 - `scraper/`: collector. `config.py` (presets, URLs, egress), `serp.py`
   (search collection, block handling, parsers), `maps.py`, `autocomplete.py`,
   `capsolver.py`, `sessions.py`, `schemas.py`, `selectors.json`.
-- `ui/`: dependency-free viewer (EN and JP chrome, tabs, progress, raw JSON).
+- `frontend/`: viewer source (React, TypeScript, plain CSS). `DESIGN.md` holds
+  its design rules.
+- `ui/`: the built viewer that `api.py` serves. Generated, do not edit.
 - `scripts/`: `benchmark.py`, `check_egress.py`, `allowlist_nat_pool.py`.
 - `docs/`: feasibility, contract mapping, provider notes, solver notes, PHP
   port guide.
 - `tests/`: unit tests, no network required.
+
+## Viewer
+
+- **Block map:** one row per block, one bar per item (up to six), drawn from
+  the collected text. A dashed row means Google did not serve that block.
+- **Run trace:** every stage of a live run on one time axis, with retries and
+  failures kept visible.
+- **Raw JSON:** a searchable tree with copy value and copy path.
+- English and Japanese, light and dark, phone to desktop.
+- `/?sample=1` opens the sample result. Add `&preset=japan` for the Japanese
+  sample and `#ai`, `#paa`, `#maps` or `#json` for one block.
+
+| Raw JSON, dark | Phone |
+|---|---|
+| <img src="docs/screenshots/json-dark.png" alt="The JSON tree in the dark theme" width="620"> | <img src="docs/screenshots/phone.png" alt="The viewer on a phone" width="200"> |
+
+The built viewer is committed, so running the service needs no Node. To change it:
+
+```bash
+cd frontend
+npm install
+npm run dev      # http://localhost:5173, proxies /api to port 8000
+npm test
+npm run build    # type check, then write ../ui
+```
+
+It borrows Select, Popover and Segmented Control from
+[affectUI](https://github.com/flohoeller/affectui) (MIT), the JSON tree from
+[uiarc](https://github.com/kuratlielia/uiarc) (MIT) and the copy icon swap from
+[transitions.dev](https://transitions.dev). Licenses are in `licenses/`.
 
 ## Current limitations
 

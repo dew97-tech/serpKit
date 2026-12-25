@@ -1,0 +1,60 @@
+/* Tokens for the borrowed components, so they read as part of this interface. */
+:root {
+  /* affectUI */
+  --aui-font: var(--font);
+  --aui-font-mono: var(--font-mono);
+  --aui-radius: var(--radius);
+  --aui-radius-sm: 4px;
+  --aui-radius-lg: var(--radius-panel);
+  --aui-ink: var(--ink);
+  --aui-muted: var(--muted);
+  --aui-placeholder: var(--muted);
+  --aui-surface: var(--sheet);
+  --aui-subtle: var(--well);
+  --aui-overlay: var(--sheet);
+  --aui-border: var(--control);
+  --aui-border-strong: var(--ink);
+  --aui-primary: var(--tool);
+  --aui-on-primary: var(--on-tool);
+  --aui-focus: var(--tool);
+  --aui-danger: var(--danger);
+  --aui-shadow-popover: 0 0 0 1px var(--rule), var(--float);
+}
+
+/* affectUI's sizes are for dense desktop apps. These match the fields around them. */
+.frame .ui-segc[data-size] { --ui-segc-h: 36px; --ui-segc-fs: 15px; --ui-segc-lh: 20px; --ui-segc-track: color-mix(in srgb, var(--ink) 9%, transparent); }
+.frame .runform-main .ui-segc[data-size] { --ui-segc-h: 48px; --ui-segc-fs: 16px; }
+.frame .ui-selc { --h: 48px; --fs: 16px; --px: 12px; font-size: 15px; }
+.ui-popc { font-size: 15px; }
+.ui-popc > :first-child:not(dl) { font-size: 17px; font-weight: 700; }
+@media (pointer: coarse) { .frame .ui-segc[data-size] { --ui-segc-h: 44px; } }
+
+/* uiarc JSON viewer */
+.arc-theme {
+  --border: var(--rule);
+  --border-subtle: var(--rule);
+  --surface: var(--sheet);
+  --surface-muted: var(--well);
+  --foreground: var(--ink);
+  --text-secondary: var(--muted);
+  --text-muted: var(--muted);
+  --accent: var(--tool);
+  --accent-soft: var(--tool-soft);
+  --success: var(--ink);
+  --warning: var(--warn);
+  --font-body: var(--font);
+  --tracking-body: 0;
+  --text-sm: 0.9375rem;
+  --text-xs: 0.875rem;
+  --duration-fast: 140ms;
+  --duration-spring: 200ms;
+  --ease-standard: var(--ease);
+  --ease-spring: var(--ease);
+  margin-top: 8px;
+}
+.arc-theme [role="treeitem"]:focus-visible { outline: 2px solid var(--tool); outline-offset: -2px; }
+
+/* Transitions.dev: Icon swap (licenses/transitions-dev.txt), shortened */
+.t-icon-swap { position: relative; display: inline-grid; }
+.t-icon-swap .t-icon { display: grid; grid-area: 1 / 1; transition: opacity 180ms ease-in-out, filter 180ms ease-in-out, transform 180ms ease-in-out; }
+.t-icon-swap[data-state="a"] .t-icon[data-icon="b"], .t-icon-swap[data-state="b"] .t-icon[data-icon="a"] { opacity: 0; filter: blur(2px); transform: scale(0.25); }

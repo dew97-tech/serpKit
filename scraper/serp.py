@@ -737,6 +737,13 @@ def parse_ai_overview(html: str) -> dict | None:
     return None
 
 
+def ai_progress_detail(ai_overview: dict | None) -> str:
+    """Stage text for the viewer. Only AI Mode replies carry a `source`."""
+    if not ai_overview:
+        return "not present"
+    return str(ai_overview.get("source") or "present")
+
+
 def parse_local_pack(html: str) -> tuple[dict | None, list[dict]]:
     """Local pack from `div.VkpGBb` cards (verified 2026-10).
 
@@ -1088,9 +1095,10 @@ def fetch_search_page(
                         break
                     if not block or block["kind"] not in SOLVABLE_KINDS:
                         break
-                emit_progress(on_progress, "note", "note",
-                              f"Solving CAPTCHA (attempt {attempts + 1} "
-                              f"of {policy.max_solves})")
+                if policy.configured:
+                    emit_progress(on_progress, "note", "note",
+                                  f"Solving CAPTCHA (attempt {attempts + 1} "
+                                  f"of {policy.max_solves})")
                 if policy.solve(page, block):
                     emit_progress(on_progress, "note", "note",
                                   f"CAPTCHA cleared (attempt {attempts + 1})")
@@ -1283,8 +1291,7 @@ def collect_search(
                         local_map, local_results = parse_local_pack(html)
                         module_heads = detect_module_heads(html)
                         emit_progress(on_progress, "ai", "done",
-                                      (ai_overview or {}).get("source")
-                                      or "not present")
+                                      ai_progress_detail(ai_overview))
                         emit_progress(on_progress, "paa", "done",
                                       f"{len(related_questions)} questions")
                         emit_progress(on_progress, "organic", "done",

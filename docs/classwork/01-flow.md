@@ -2,9 +2,9 @@
 
 ## 1. Entry points
 
-- Viewer: `GET /` serves `ui/index.html`. Static mounts in `api.py:354-373`.
+- Viewer: `GET /` serves `ui/index.html`, built from `frontend/`. Static mounts in `api.py:354-373`.
 - Full run: `GET /api/scrape` in `api.py:239-267`. Params: `q, preset, hl, gl, domain, location, city, state, country, uule, pages 1-3, include_maps, mock, solve, headless`.
-- Streamed run: `GET /api/scrape/stream` in `api.py:274-351`. Emits `{"type":"stage"}` then `{"type":"result"}`. Viewer uses `EventSource` in `ui/app.js:239-264`.
+- Streamed run: `GET /api/scrape/stream` in `api.py:274-351`. Emits `{"type":"stage"}` then `{"type":"result"}`. Viewer uses `EventSource` in `runLive`, `frontend/src/lib/api.ts`.
 - Helpers: `/api/autocomplete`, `/api/locales`, `/api/demo-keywords`, `/api/session`, `/api/solver`, `/api/health` in `api.py:166-237`.
 
 ## 2. Run order

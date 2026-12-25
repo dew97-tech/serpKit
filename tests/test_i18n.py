@@ -12,7 +12,7 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
 
-I18N_FILE = Path(__file__).resolve().parent.parent / "ui" / "i18n.js"
+I18N_FILE = Path(__file__).resolve().parent.parent / "frontend" / "src" / "lib" / "i18n.ts"
 
 
 class TestI18nPlaceholders(unittest.TestCase):

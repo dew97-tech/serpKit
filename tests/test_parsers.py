@@ -14,6 +14,7 @@ from scraper.serp import (  # noqa: E402
     cite_to_url,
     detect_module_heads,
     organic_off_query,
+    ai_progress_detail,
     parse_ai_overview,
     parse_local_pack,
     parse_organic,
@@ -237,6 +238,11 @@ class TestAiOverview(unittest.TestCase):
 
     def test_absent(self):
         self.assertIsNone(parse_ai_overview("<html><body>plain serp</body></html>"))
+
+    def test_progress_detail_reports_a_classic_overview_as_present(self):
+        self.assertEqual(ai_progress_detail({"text_blocks": ["x"], "links": []}), "present")
+        self.assertEqual(ai_progress_detail({"text_blocks": ["x"], "source": "ai_mode"}), "ai_mode")
+        self.assertEqual(ai_progress_detail(None), "not present")
 
 
 MAPS_HTML = """
